@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculatrice Scientifique</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="calculator">
+<div class="mode-indicator" id="modeIndicator">MODE: DEG</div>
+<div class="display" id="display">0</div>
+
+<div class="menu">
+<button onclick="toggleMode()" class="menu-btn">DRG</button>
+<button onclick="turnOff()" class="off-btn">OFF</button>
+<button onclick="turnOn()" class="on-btn">ON</button>
+<button onclick="showHistoryPopup()" class="menu-btn">H</button>
+<button onclick="showMemoryPopup()" class="menu-btn">M</button>
+<button onclick="applyFunction('ln')" class="menu-btn">ln</button>
+<button onclick="applyFunction('e')" class="menu-btn">e</button>
+<button onclick="setPowerOperation()" class="menu-btn">y^x</button>
+<button onclick="applyFunction('sin')" class="menu-btn">sin</button>
+<button onclick="applyFunction('cos')" class="menu-btn">cos</button>
+<button onclick="applyFunction('tan')" class="menu-btn">tan</button>
+<button onclick="applyFunction('cotan')" class="menu-btn">cotan</button>
+</div>
+
+<div class="keys">
+<button onclick="appendNumber('7')" class="number">7</button>
+<button onclick="appendNumber('8')" class="number">8</button>
+<button onclick="appendNumber('9')" class="number">9</button>
+<button onclick="setOperation('/')" class="operator">/</button>
+
+<button onclick="appendNumber('4')" class="number">4</button>
+<button onclick="appendNumber('5')" class="number">5</button>
+<button onclick="appendNumber('6')" class="number">6</button>
+<button onclick="setOperation('x')" class="operator">x</button>
+
+<button onclick="appendNumber('1')" class="number">1</button>
+<button onclick="appendNumber('2')" class="number">2</button>
+<button onclick="appendNumber('3')" class="number">3</button>
+<button onclick="setOperation('-')" class="operator">-</button>
+
+<button onclick="appendNumber('0')" class="number">0</button>
+<button onclick="appendDecimal()" class="number">.</button>
+<button onclick="calculate()" class="operator">=</button>
+<button onclick="setOperation('+')" class="operator">+</button>
+
+<button onclick="square()" class="function">x²</button>
+<button onclick="memoryStore()" class="special">XM</button>
+<button onclick="memoryRecall()" class="special">RM</button>
+<button onclick="clearAll()" class="special">CE</button>
+</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closePopups()"></div>
+
+<div class="popup" id="historyPopup">
+<h3>Historique</h3>
+<div id="historyContent"></div>
+<button onclick="closePopups()" class="operator">Fermer</button>
+</div>
+
+<div class="popup" id="memoryPopup">
+<h3>Mémoire</h3>
+<div id="memoryContent"></div>
+<button onclick="closePopups()" class="operator">Fermer</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
